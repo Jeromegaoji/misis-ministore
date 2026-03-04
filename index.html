@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi's MiniStore ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush: #f9e4ec;
+      --rose: #e8a0b8;
+      --deep-rose: #c4607f;
+      --silver: #d8d8e0;
+      --pearl: #f5f0f4;
+      --text: #3a2535;
+      --text-light: #8a6070;
+      --white: #fffbfd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,251,253,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--silver);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 62px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--deep-rose); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-light); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--deep-rose); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 5vw 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #fce8f0 0%, #f5edf7 40%, var(--white) 100%);
+      z-index: -1;
+    }
+
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: 0.35;
+      animation: drift 8s ease-in-out infinite; z-index: -1;
+    }
+    .blob-1 { width:340px; height:340px; background:#f7bbd2; top:-80px; left:-80px; animation-delay:0s; }
+    .blob-2 { width:260px; height:260px; background:#dbc8f0; top:30%; right:-60px; animation-delay:-3s; }
+    .blob-3 { width:200px; height:200px; background:#fad4e0; bottom:10%; left:20%; animation-delay:-5s; }
+
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(20px,-20px) scale(1.05); }
+      66% { transform: translate(-15px,15px) scale(0.97); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--deep-rose); margin-bottom: 1.2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300; line-height: 1.1; color: var(--text);
+      margin-bottom: 1.4rem;
+      animation: fadeUp 0.7s 0.12s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--deep-rose); }
+
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; color: var(--text-light);
+      max-width: 460px; line-height: 1.7; margin-bottom: 2.4rem;
+      animation: fadeUp 0.7s 0.22s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.7s 0.32s ease both;
+    }
+
+    .btn {
+      display: inline-block; padding: 0.85rem 2.4rem;
+      background: var(--deep-rose); color: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; border-radius: 50px; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(196,96,127,0.28);
+    }
+    .btn:hover { background: #b84e6d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,96,127,0.38); }
+
+    .btn-outline {
+      background: transparent; color: var(--deep-rose);
+      border: 1.5px solid var(--rose); box-shadow: none;
+    }
+    .btn-outline:hover { background: var(--blush); box-shadow: none; }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--silver); border-bottom: 1px solid var(--silver);
+      background: var(--pearl); padding: 0.7rem 0;
+    }
+    .marquee-track {
+      display: flex; animation: marquee 34s linear infinite; white-space: nowrap;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0 2.5rem; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-light); flex-shrink: 0;
+    }
+    .marquee-dot { color: var(--rose); font-size: 0.8rem; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 5vw; }
+
+    .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,2.9rem); font-weight: 400; color: var(--text); line-height: 1.2; margin-bottom: 0.5rem; }
+    .section-sub { font-size: 0.92rem; font-weight: 300; color: var(--text-light); max-width: 500px; line-height: 1.7; margin-bottom: 2rem; }
+
+    /* FILTER */
+    .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+    .filter-btn {
+      padding: 0.5rem 1.4rem; border-radius: 50px;
+      border: 1.5px solid var(--silver); background: transparent;
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-light); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { border-color: var(--rose); color: var(--deep-rose); }
+    .filter-btn.active {
+      background: var(--deep-rose); border-color: var(--deep-rose); color: #fff;
+      box-shadow: 0 4px 14px rgba(196,96,127,0.25);
+    }
+
+    /* PRODUCTS */
+    .products-section { background: var(--white); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .product-card {
+      background: var(--white); border: 1px solid var(--silver);
+      border-radius: 18px; overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+      animation: fadeUp 0.5s ease both;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(196,96,127,0.13); }
+    .product-card[data-category="men"]:hover { box-shadow: 0 16px 40px rgba(58,37,53,0.15); }
+    .product-card.hidden { display: none; }
+
+    .product-img-wrap {
+      width: 100%; aspect-ratio: 1/1;
+      overflow: hidden; background: var(--pearl);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease; display: block;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    .product-info { padding: 1rem 1.2rem 0.5rem; }
+
+    .for-badge {
+      display: inline-block; font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.18rem 0.65rem; border-radius: 50px; margin-bottom: 0.4rem;
+    }
+    .badge-her { background: var(--blush); color: var(--deep-rose); }
+    .badge-him { background: #eaeaf0; color: #555; }
+
+    .product-category { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.3rem; }
+    .product-card[data-category="men"] .product-category { color: var(--text-light); }
+
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; color: var(--text); margin-bottom: 0.35rem; line-height: 1.3; }
+    .product-price { font-size: 0.88rem; font-weight: 500; color: var(--deep-rose); }
+
+    .product-order-btn {
+      display: block; margin: 0.7rem 1.2rem 1rem;
+      padding: 0.55rem; text-align: center;
+      background: var(--blush); color: var(--deep-rose);
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 50px; border: 1px solid var(--rose);
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .product-order-btn:hover { background: var(--deep-rose); color: #fff; border-color: var(--deep-rose); }
+
+    .product-card[data-category="men"] .product-order-btn {
+      background: #eaeaf0; color: #3a2535; border-color: #c0c0cc;
+    }
+    .product-card[data-category="men"] .product-order-btn:hover {
+      background: #3a2535; color: #fff; border-color: #3a2535;
+    }
+
+    /* WHY US */
+    .why-section { background: linear-gradient(135deg, #fce8f2 0%, #f5edf7 100%); }
+
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 2rem; margin-top: 1rem; }
+
+    .why-card { text-align: center; padding: 2rem 1rem; }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+
+    /* ORDER */
+    .order-section { background: var(--white); }
+
+    .order-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+    .order-perks { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.5rem; }
+    .order-perks li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--text-light); font-weight: 300; }
+    .perk-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--blush); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+
+    .order-form { background: var(--pearl); border: 1px solid var(--silver); border-radius: 24px; padding: 2.4rem 2rem; }
+
+    .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--text); margin-bottom: 1.6rem; }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.73rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      background: var(--white); border: 1.5px solid var(--silver); border-radius: 12px;
+      font-family: 'Jost', sans-serif; font-size: 0.92rem; font-weight: 300; color: var(--text);
+      outline: none; transition: border-color 0.2s; -webkit-appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a6070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rose); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+    .submit-btn {
+      width: 100%; padding: 0.95rem;
+      background: var(--deep-rose); color: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: none; border-radius: 50px; cursor: pointer; margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(196,96,127,0.28);
+    }
+    .submit-btn:hover { background: #b84e6d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,96,127,0.38); }
+
+    .form-success { display: none; text-align: center; padding: 2rem 1rem; }
+    .form-success .success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--text); margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+    /* FOOTER */
+    footer { background: var(--text); color: rgba(255,255,255,0.65); padding: 3.5rem 5vw 2rem; }
+
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    .footer-brand .nav-logo { color: #fff; display: block; margin-bottom: 0.6rem; }
+    .footer-brand .nav-logo span { color: var(--rose); }
+    .footer-brand p { font-size: 0.83rem; font-weight: 300; line-height: 1.6; max-width: 260px; }
+
+    .footer-contact h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: #fff; margin-bottom: 0.8rem; }
+    .footer-contact p { font-size: 0.83rem; font-weight: 300; line-height: 1.8; }
+    .footer-contact a { color: var(--rose); text-decoration: none; }
+
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .order-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: repeat(2,1fr); gap: 1rem; }
+      .product-info { padding: 0.8rem 0.9rem 0.5rem; }
+      .product-name { font-size: 1rem; }
+      .product-order-btn { margin: 0.5rem 0.9rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Misi's <span>MiniStore</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <p class="hero-eyebrow">✦ Curated accessories for everyone who wants to shine ✦</p>
+    <h1 class="hero-title">Little things that make<br>you feel <em>beautiful</em></h1>
+    <p class="hero-sub">Jewellery, hair accessories, beauty picks and more — for her and for him. Delivered to your door with love.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn">Shop Now</a>
+      <a href="#order" class="btn btn-outline">Place an Order</a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Earrings</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Necklaces</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Bracelets</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Rings</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Scrunchies</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Headbands</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Lip Gloss</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Sleep Masks</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Men's Jewellery</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Chain Necklaces</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Earrings</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Necklaces</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Bracelets</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Rings</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Scrunchies</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Headbands</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Lip Gloss</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Sleep Masks</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Men's Jewellery</span>
+      <span class="marquee-item"><span class="marquee-dot">✦</span> Chain Necklaces</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+
+    <div class="products-header reveal">
+      <p class="section-label">Our Collection</p>
+      <h2 class="section-title">Shop the Cuties</h2>
+      <p class="section-sub">Everything you need to complete your look — or make the perfect gift for someone special.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">✦ All Items</button>
+      <button class="filter-btn" onclick="filterProducts('women', this)">🎀 For Her</button>
+      <button class="filter-btn" onclick="filterProducts('men', this)">🖤 For Him</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <!-- FOR HER -->
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/butterfly_earrings.jpeg" alt="Butterfly Earrings" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Butterfly Earrings</h3>
+          <p class="product-price">₦1,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/stud_earrings.jpeg" alt="Stud Earring Sets" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Stud Earring Sets</h3>
+          <p class="product-price">₦1,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/charm_necklaces.jpeg" alt="Charm Necklaces" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Charm Necklaces</h3>
+          <p class="product-price">₦3,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/bow_necklace.jpeg" alt="Bow Necklaces" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Bow Necklaces</h3>
+          <p class="product-price">₦3,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/crystal_rings.jpeg" alt="Crystal Rings" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Crystal Rings</h3>
+          <p class="product-price">₦2,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/bead_bracelet.jpeg" alt="Bead Bracelets" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Jewellery</p>
+          <h3 class="product-name">Bead Bracelets</h3>
+          <p class="product-price">Set of 3 — ₦3,000 &nbsp;·&nbsp; Set of 4 — ₦4,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/headband.jpeg" alt="Headbands" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Hair Accessories</p>
+          <h3 class="product-name">Headbands</h3>
+          <p class="product-price">₦1,500</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/fluffy_scrunchies.jpeg" alt="Fluffy Scrunchies" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Hair Accessories</p>
+          <h3 class="product-name">Fluffy Scrunchies</h3>
+          <p class="product-price">₦1,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/satin_scrunchies.jpeg" alt="Satin Scrunchies" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Hair Accessories</p>
+          <h3 class="product-name">Satin Scrunchies</h3>
+          <p class="product-price">₦1,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/lipgloss.jpeg" alt="Lip Gloss" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Beauty</p>
+          <h3 class="product-name">Lip Gloss</h3>
+          <p class="product-price">₦1,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="women">
+        <div class="product-img-wrap"><img src="images/sleep_mask.jpeg" alt="Fluffy Sleep Masks" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-her">For Her</span>
+          <p class="product-category">Self-Care</p>
+          <h3 class="product-name">Fluffy Sleep Masks</h3>
+          <p class="product-price">₦2,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <!-- FOR HIM -->
+      <div class="product-card reveal" data-category="men">
+        <div class="product-img-wrap"><img src="images/mens_bracelets.jpeg" alt="Men's Leather Bracelets" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-him">For Him</span>
+          <p class="product-category">Men's Jewellery</p>
+          <h3 class="product-name">Leather Bracelets</h3>
+          <p class="product-price">₦2,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="men">
+        <div class="product-img-wrap"><img src="images/mens_rings.jpeg" alt="Men's Statement Rings" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-him">For Him</span>
+          <p class="product-category">Men's Jewellery</p>
+          <h3 class="product-name">Statement Rings</h3>
+          <p class="product-price">₦2,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+      <div class="product-card reveal" data-category="men">
+        <div class="product-img-wrap"><img src="images/neck_chains.jpeg" alt="Chain Necklaces" loading="lazy" /></div>
+        <div class="product-info">
+          <span class="for-badge badge-him">For Him</span>
+          <p class="product-category">Men's Jewellery</p>
+          <h3 class="product-name">Chain Necklaces</h3>
+          <p class="product-price">₦3,000</p>
+        </div>
+        <a href="#order" class="product-order-btn">Order Now</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section" id="why">
+    <div style="text-align:center;margin-bottom:3rem;" class="reveal">
+      <p class="section-label">Why Shop With Us</p>
+      <h2 class="section-title">Cute, Affordable & Trusted</h2>
+      <p class="section-sub" style="margin:0 auto;">We're a small Nigerian business that genuinely cares about making you feel good.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-icon">🎀</span><h3>Carefully Curated</h3><p>Every item is handpicked to make sure it's cute, high-quality and worth every naira.</p></div>
+      <div class="why-card reveal"><span class="why-icon">💝</span><h3>Great Prices</h3><p>Look good without breaking the bank. We keep our prices fair and honest, always.</p></div>
+      <div class="why-card reveal"><span class="why-icon">📦</span><h3>Fast Delivery</h3><p>We package your order with care and dispatch quickly so you're not waiting forever.</p></div>
+      <div class="why-card reveal"><span class="why-icon">💬</span><h3>Real Support</h3><p>Have a question? We respond to every message. You're not talking to a robot here.</p></div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="order-section" id="order">
+    <div class="order-wrap">
+      <div class="order-left reveal">
+        <p class="section-label">Place an Order</p>
+        <h2 class="section-title">Ready to treat yourself?</h2>
+        <p class="section-sub">Fill the form and we'll get back to you within 24 hours with your total and delivery details.</p>
+        <ul class="order-perks">
+          <li><span class="perk-icon">✦</span> Quick response — usually within a few hours</li>
+          <li><span class="perk-icon">📍</span> We deliver across Nigeria</li>
+          <li><span class="perk-icon">🎁</span> Gift wrapping available on request</li>
+          <li><span class="perk-icon">💳</span> Pay on delivery or bank transfer</li>
+        </ul>
+      </div>
+
+      <div class="order-form reveal">
+        <h3 class="form-title">Send Your Order ✨</h3>
+        <form id="orderForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="e.g. Amaka" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="08012345678" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>What would you like to order?</label>
+            <select id="productSelect" required>
+              <option value="" disabled selected>Choose a product…</option>
+              <optgroup label="✨ For Her">
+                <option>Butterfly Earrings — ₦1,000</option>
+                <option>Stud Earring Sets — ₦1,000</option>
+                <option>Charm Necklaces — ₦3,000</option>
+                <option>Bow Necklaces — ₦3,000</option>
+                <option>Crystal Rings — ₦2,000</option>
+                <option>Bead Bracelets — Set of 3 (₦3,000)</option>
+                <option>Bead Bracelets — Set of 4 (₦4,000)</option>
+                <option>Headbands — ₦1,500</option>
+                <option>Fluffy Scrunchies — ₦1,000</option>
+                <option>Satin Scrunchies — ₦1,000</option>
+                <option>Lip Gloss — ₦1,000</option>
+                <option>Fluffy Sleep Masks — ₦2,000</option>
+              </optgroup>
+              <optgroup label="🖤 For Him">
+                <option>Leather Bracelets (Men's) — ₦2,000</option>
+                <option>Statement Rings (Men's) — ₦2,000</option>
+                <option>Chain Necklaces — ₦3,000</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option>Multiple items (describe below)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address</label>
+            <input type="text" placeholder="Street, City, State" required />
+          </div>
+          <div class="form-group">
+            <label>Any extra details? (colour, quantity, etc.)</label>
+            <textarea placeholder="e.g. I want the purple scrunchie, 2 pieces please…"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send My Order →</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">🎀</div>
+          <h3>Order received!</h3>
+          <p>Thank you so much! We'll reach out to you on your phone number shortly to confirm your order and delivery details. 💕</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Misi's <span>MiniStore</span></a>
+        <p>Curated accessories that make everyday moments a little more beautiful. ✨</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Get in Touch</h4>
+        <p>
+          📞 <a href="tel:+2349162767452">+234 916 276 7452</a><br>
+          📧 <a href="mailto:midenancy610@gmail.com">hello@misisministore.com</a><br>
+          📍 Nigeria — Nationwide Delivery<br>
+          📱 @misisministore
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Misi's MiniStore. Made with 💕 in Nigeria.</p>
+      <p style="color:rgba(255,255,255,0.35);font-size:0.7rem;">All prices in Nigerian Naira (₦)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Category filter
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // "Order Now" pre-selects product in dropdown
+    document.querySelectorAll('.product-order-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.closest('.product-card').querySelector('.product-name').textContent.trim();
+        const select = document.getElementById('productSelect');
+        for (let opt of select.options) {
+          if (opt.text.toLowerCase().includes(name.toLowerCase().split(' ')[0])) {
+            select.value = opt.value; break;
+          }
+        }
+      });
+    });
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
